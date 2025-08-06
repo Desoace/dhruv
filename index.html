@@ -1,96 +1,1868 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script defer src="/_vercel/insights/script.js"></script>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@exampledev/new.css@1.1.2/new.min.css"
-    />
-    <title>Vercel HTML Starter</title>
-    <meta
-      name="description"
-      content="High-performance HTML based website template."
-    />
-  </head>
-  <body>
-    <h1>Vercel HTML Starter</h1>
-    <p>
-      This template is a simple, but powerful single
-      <code>index.html</code> file deployed to
-      <a href="https://vercel.com">Vercel</a>. When your site is deployed, all
-      static assets (like HTML, JavaScript, CSS, images, and more) are deployed
-      globally to every
-      <a href="https://vercel.com/docs/concepts/edge-network/overview"
-        >Vercel Edge Network</a
-      >
-      region.
-    </p>
-    <h2>Simple, privacy-friendly analytics</h2>
-    <p>
-      Want to understand your visitor traffic? Vercel Analytics gives you
-      first-party, privacy-friendly traffic analytics for your HTML site. This
-      template is already configured using the following script:
-    </p>
-    <pre><code>&lt;script defer src="/_vercel/insights/script.js"&gt;&lt;/script&gt;</code></pre>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/analytics">Vercel Analytics</a>.
-    </p>
-    <h2>Integrated with git</h2>
-    <p>
-      Deploying updates to your site is as simple as
-      <code>git push</code> thanks to Vercel's advanced
-      <a href="https://vercel.com/docs/concepts/git">Git Integration</a>.
-      Support for GitHub, GitLab, Bitbucket is zero-configuration, and with the
-      flexible Vercel CLI and API, you can integrate with any tool possible.
-    </p>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/git">Git Integration</a>.
-    </p>
-    <h2>Fast <code>gzip</code> compression</h2>
-    <p>
-      To help ensure the smallest possible file sizes for your static assets,
-      the Vercel Edge Network compresses files by default using
-      <code>gzip</code>. You can also optionally use
-      <code>brotli</code> compressesion if you prefer.
-    </p>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/edge-network/compression"
-        >compression</a
-      >.
-    </p>
-    <h2>Advanced routing configuration</h2>
-    <p>
-      Vercel gives you a variety of ways to configure the routing of your
-      website. For example, adding redirects, rewrites, or headers to your page.
-      While you can use <code>vercel.json</code> to define these through JSON,
-      you can also express your routing configuration as code using
-      <a href="https://vercel.com/docs/concepts/functions/edge-middleware"
-        >Vercel Edge Middleware</a
-      >.
-    </p>
-    <p>
-      Middleware runs before the
-      <a href="https://vercel.com/docs/concepts/edge-network/caching"
-        >Vercel Edge Network Cache</a
-      >, so you can configure routing exactly as your application needs. For
-      example, this template uses <code>middleware.js</code> defined in the root
-      of the repository to add additional security headers to the site:
-    </p>
-    <pre><code>referrer-policy: origin-when-cross-origin
-strict-transport-security: max-age=31536000; includeSubDomains; preload
-x-content-type-options: nosniff
-x-dns-prefetch-control: on
-x-frame-options: DENY</code></pre>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/functions/edge-middleware"
-        >Vercel Edge Middleware</a
-      >.
-    </p>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ULTRA 3D Portfolio | Mind-Blowing Experience</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+        }
+
+        :root {
+            --neon-1: #00ffff;
+            --neon-2: #ff00ff;
+            --neon-3: #ffff00;
+            --neon-4: #00ff00;
+            --neon-5: #ff0080;
+            --neon-6: #ff8c00;
+            --neon-7: #8a2be2;
+            --bg: #000000;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: var(--bg);
+            color: white;
+            overflow-x: hidden;
+            perspective: 2000px;
+            transform-style: preserve-3d;
+        }
+
+        /* ULTRA 3D Canvas */
+        #ultra-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Physics Canvas */
+        #physics-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Remove old cursor styles and create new one */
+        .old-mega-cursor {
+            display: none !important;
+        }
+
+        /* NEW CURSOR SYSTEM */
+        .new-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--neon-1);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transition: transform 0.1s ease-out;
+            mix-blend-mode: screen;
+        }
+
+        .new-cursor-dot {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: var(--neon-2);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor-follower {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--neon-3);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            transition: transform 0.2s ease-out;
+            opacity: 0.5;
+        }
+
+        /* Hide default cursor */
+        * {
+            cursor: none !important;
+        }
+
+        /* Cursor trail remains the same */
+        .cursor-trail {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--neon-3);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.6;
+            z-index: 999997;
+            animation: trailFade 1s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            to { opacity: 0; transform: scale(0); }
+        }
+
+        /* ULTRA Loading */
+        .ultra-loader {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 100000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+
+        .loader-dna {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: dnaRotate 3s linear infinite;
+        }
+
+        @keyframes dnaRotate {
+            from { transform: rotateY(0deg) rotateX(0deg); }
+            to { transform: rotateY(360deg) rotateX(360deg); }
+        }
+
+        .dna-strand {
+            position: absolute;
+            width: 10px;
+            height: 200px;
+            background: linear-gradient(var(--neon-1), var(--neon-2));
+            left: 50%;
+            transform: translateX(-50%);
+            transform-style: preserve-3d;
+        }
+
+        .dna-strand:nth-child(2) {
+            transform: translateX(-50%) rotateY(60deg);
+            background: linear-gradient(var(--neon-2), var(--neon-3));
+        }
+
+        .dna-strand:nth-child(3) {
+            transform: translateX(-50%) rotateY(120deg);
+            background: linear-gradient(var(--neon-3), var(--neon-4));
+        }
+
+        /* MEGA Navigation */
+        .mega-nav {
+            position: fixed;
+            width: 100%;
+            padding: 20px 50px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            transform-style: preserve-3d;
+            border-bottom: 2px solid var(--neon-1);
+        }
+
+        .nav-logo {
+            font-size: 40px;
+            font-weight: bold;
+            display: inline-block;
+            background: linear-gradient(45deg, var(--neon-1), var(--neon-2), var(--neon-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: logoMorph 4s ease-in-out infinite;
+            text-shadow: 0 0 40px rgba(0, 255, 255, 0.8);
+        }
+
+        @keyframes logoMorph {
+            0%, 100% { transform: scale(1) rotateZ(0deg); }
+            25% { transform: scale(1.1) rotateZ(5deg); }
+            50% { transform: scale(0.9) rotateZ(-5deg); }
+            75% { transform: scale(1.05) rotateZ(3deg); }
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            float: right;
+        }
+
+        .nav-item {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: all 0.3s;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 20px;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--neon-1), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link:hover {
+            transform: translateZ(20px) rotateY(10deg);
+            text-shadow: 0 0 20px var(--neon-2);
+        }
+
+        /* HERO MATRIX */
+        .hero-matrix {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transform-style: preserve-3d;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            transform-style: preserve-3d;
+            animation: heroFloat 10s ease-in-out infinite;
+        }
+
+        @keyframes heroFloat {
+            0%, 100% { transform: translateY(0px); }
+            25% { transform: translateY(-20px); }
+            50% { transform: translateY(0px); }
+            75% { transform: translateY(-10px); }
+        }
+
+        .mega-title {
+            font-size: 6rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .mega-title span {
+            display: inline-block;
+            animation: letterDance 3s ease-in-out infinite;
+            animation-delay: calc(var(--i) * 0.1s);
+            text-shadow: 
+                0 0 10px var(--neon-1),
+                0 0 20px var(--neon-2),
+                0 0 30px var(--neon-3),
+                0 0 40px var(--neon-4);
+        }
+
+        @keyframes letterDance {
+            0%, 100% { 
+                transform: translateY(0) rotateX(0deg) rotateY(0deg) translateZ(0);
+                color: var(--neon-1);
+            }
+            25% { 
+                transform: translateY(-30px) rotateX(180deg) rotateY(0deg) translateZ(50px);
+                color: var(--neon-2);
+            }
+            50% { 
+                transform: translateY(0) rotateX(360deg) rotateY(180deg) translateZ(100px);
+                color: var(--neon-3);
+            }
+            75% { 
+                transform: translateY(-15px) rotateX(180deg) rotateY(360deg) translateZ(50px);
+                color: var(--neon-4);
+            }
+        }
+
+        /* ULTRA 3D Cards */
+        .ultra-section {
+            padding: 150px 50px;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+            perspective: 2000px;
+        }
+
+        .ultra-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 2px solid var(--neon-1);
+            border-radius: 30px;
+            padding: 50px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: all 0.5s;
+            overflow: hidden;
+            box-shadow: 
+                0 0 50px rgba(0, 255, 255, 0.3),
+                inset 0 0 50px rgba(255, 0, 255, 0.1);
+        }
+
+        .ultra-card::before {
+            content: '';
+            position: absolute;
+            top: -200%;
+            left: -200%;
+            width: 400%;
+            height: 400%;
+            background: conic-gradient(
+                from 0deg,
+                transparent,
+                var(--neon-1),
+                var(--neon-2),
+                var(--neon-3),
+                var(--neon-4),
+                transparent
+            );
+            animation: cardSpin 5s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        @keyframes cardSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .ultra-card:hover::before {
+            opacity: 0.3;
+        }
+
+        .ultra-card:hover {
+            transform: translateZ(100px) rotateY(15deg) rotateX(10deg);
+            border-color: var(--neon-2);
+            box-shadow: 
+                0 0 100px rgba(255, 0, 255, 0.5),
+                inset 0 0 100px rgba(0, 255, 255, 0.2);
+        }
+
+        .card-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: iconFloat 3s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0) rotateZ(0deg); }
+            50% { transform: translateY(-20px) rotateZ(360deg); }
+        }
+
+        /* MEGA Buttons */
+        .mega-btn {
+            display: inline-block;
+            padding: 20px 60px;
+            margin: 20px;
+            background: linear-gradient(45deg, var(--neon-1), var(--neon-2));
+            color: black;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            transform-origin: center center;
+            backface-visibility: hidden;
+        }
+
+        .mega-btn::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, var(--neon-3), var(--neon-4), var(--neon-5));
+            border-radius: 50px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+            animation: btnGlow 2s linear infinite;
+        }
+
+        @keyframes btnGlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .mega-btn:hover::before {
+            opacity: 1;
+        }
+
+        .mega-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 
+                0 20px 40px rgba(255, 0, 255, 0.5),
+                0 0 100px rgba(0, 255, 255, 0.3);
+        }
+
+        /* ULTRA Chatbot */
+        .ultra-chatbot {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 80px;
+            height: 80px;
+            background: conic-gradient(from 0deg, var(--neon-1), var(--neon-2), var(--neon-3), var(--neon-1));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            animation: chatbotRotate 3s linear infinite;
+            box-shadow: 0 0 50px var(--neon-1);
+            z-index: 1000;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes chatbotRotate {
+            from { transform: rotateZ(0deg) rotateY(0deg); }
+            to { transform: rotateZ(360deg) rotateY(360deg); }
+        }
+
+        .chat-window {
+            position: fixed;
+            bottom: 120px;
+            right: 30px;
+            width: 450px;
+            height: 650px;
+            background: rgba(0, 0, 0, 0.95);
+            border: 3px solid var(--neon-1);
+            border-radius: 30px;
+            display: none;
+            flex-direction: column;
+            transform-style: preserve-3d;
+            backdrop-filter: blur(20px);
+            box-shadow: 
+                0 0 100px rgba(0, 255, 255, 0.5),
+                inset 0 0 50px rgba(255, 0, 255, 0.2);
+            animation: chatSlide 0.5s ease-out;
+        }
+
+        @keyframes chatSlide {
+            from { 
+                transform: translateX(100%) rotateY(-90deg) scale(0);
+                opacity: 0;
+            }
+            to { 
+                transform: translateX(0) rotateY(0deg) scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* MEGA Music Player */
+        .mega-music {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 1000;
+        }
+
+        .music-orb {
+            width: 100px;
+            height: 100px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: orbRotate 5s linear infinite;
+            cursor: pointer;
+        }
+
+        @keyframes orbRotate {
+            from { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+            to { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+        }
+
+        .orb-face {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--neon-2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .orb-face:nth-child(1) { transform: rotateY(0deg) translateZ(50px); }
+        .orb-face:nth-child(2) { transform: rotateY(90deg) translateZ(50px); }
+        .orb-face:nth-child(3) { transform: rotateY(180deg) translateZ(50px); }
+        .orb-face:nth-child(4) { transform: rotateY(-90deg) translateZ(50px); }
+        .orb-face:nth-child(5) { transform: rotateX(90deg) translateZ(50px); }
+        .orb-face:nth-child(6) { transform: rotateX(-90deg) translateZ(50px); }
+
+        /* Command Center */
+        .command-center {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0) rotateX(90deg);
+            width: 800px;
+            height: 600px;
+            background: rgba(0, 0, 0, 0.98);
+            border: 3px solid var(--neon-3);
+            border-radius: 30px;
+            padding: 40px;
+            backdrop-filter: blur(30px);
+            opacity: 0;
+            transition: all 0.5s;
+            z-index: 10000;
+            transform-style: preserve-3d;
+            box-shadow: 
+                0 0 200px rgba(255, 255, 0, 0.5),
+                inset 0 0 100px rgba(255, 0, 255, 0.3);
+        }
+
+        .command-center.active {
+            transform: translate(-50%, -50%) scale(1) rotateX(0deg);
+            opacity: 1;
+        }
+
+        /* Reality Glitch Container */
+        .reality-glitch {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9998;
+            mix-blend-mode: screen;
+            display: none;
+        }
+
+        /* Particle Storm Container */
+        .particle-storm {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9997;
+        }
+
+        /* Wormhole Effect */
+        .wormhole {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--neon-4), transparent);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9996;
+            display: none;
+        }
+
+        /* NEW: Quantum Particles */
+        .quantum-particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: var(--neon-1);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9995;
+            box-shadow: 0 0 10px var(--neon-1);
+        }
+
+        /* NEW: Energy Field */
+        .energy-field {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), 
+                rgba(0, 255, 255, 0.1), 
+                transparent 50%);
+            pointer-events: none;
+            z-index: 9994;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        /* NEW: Holographic Display */
+        .hologram {
+            position: fixed;
+            width: 300px;
+            height: 400px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotateY(0deg);
+            transform-style: preserve-3d;
+            animation: hologramRotate 10s linear infinite;
+            display: none;
+            z-index: 9993;
+        }
+
+        @keyframes hologramRotate {
+            from { transform: translate(-50%, -50%) rotateY(0deg); }
+            to { transform: translate(-50%, -50%) rotateY(360deg); }
+        }
+
+        .hologram-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 255, 255, 0.1);
+            border: 2px solid var(--neon-1);
+            backdrop-filter: blur(10px);
+        }
+
+        /* NEW: Cyber Rain */
+        .cyber-rain {
+            position: fixed;
+            top: -10px;
+            font-family: monospace;
+            font-size: 20px;
+            color: var(--neon-4);
+            text-shadow: 0 0 5px var(--neon-4);
+            animation: rainFall linear;
+            z-index: 9992;
+            pointer-events: none;
+        }
+
+        @keyframes rainFall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        /* NEW: Plasma Orb */
+        .plasma-orb {
+            position: fixed;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, 
+                var(--neon-5) 0%, 
+                var(--neon-2) 30%, 
+                var(--neon-1) 60%, 
+                transparent 100%);
+            filter: blur(20px);
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 9991;
+            animation: plasmaFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes plasmaFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(200px, -100px) scale(1.2); }
+            50% { transform: translate(-150px, 200px) scale(0.8); }
+            75% { transform: translate(100px, 100px) scale(1.1); }
+        }
+
+        /* NEW: Glitch Text Effect */
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch-text::before {
+            animation: glitch-1 0.5s infinite;
+            color: var(--neon-1);
+            z-index: -1;
+        }
+
+        .glitch-text::after {
+            animation: glitch-2 0.5s infinite;
+            color: var(--neon-5);
+            z-index: -2;
+        }
+
+        @keyframes glitch-1 {
+            0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+            20% { clip-path: inset(20% 0 60% 0); transform: translate(-2px, 2px); }
+            40% { clip-path: inset(50% 0 20% 0); transform: translate(2px, -2px); }
+            60% { clip-path: inset(10% 0 80% 0); transform: translate(0, 1px); }
+            80% { clip-path: inset(80% 0 10% 0); transform: translate(-1px, 0); }
+        }
+
+        @keyframes glitch-2 {
+            0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+            20% { clip-path: inset(80% 0 10% 0); transform: translate(2px, -1px); }
+            40% { clip-path: inset(10% 0 80% 0); transform: translate(-2px, 1px); }
+            60% { clip-path: inset(50% 0 30% 0); transform: translate(1px, 2px); }
+            80% { clip-path: inset(30% 0 50% 0); transform: translate(0, -2px); }
+        }
+
+        /* NEW: Aurora Background */
+        .aurora-bg {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(45deg, 
+                rgba(0, 255, 255, 0.1), 
+                rgba(255, 0, 255, 0.1), 
+                rgba(255, 255, 0, 0.1));
+            filter: blur(100px);
+            opacity: 0.3;
+            animation: auroraShift 15s ease-in-out infinite;
+            z-index: -3;
+        }
+
+        @keyframes auroraShift {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.5); }
+        }
+
+        /* NEW: Cyber Grid Floor */
+        .cyber-grid {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50vh;
+            background-image: 
+                linear-gradient(var(--neon-1) 1px, transparent 1px),
+                linear-gradient(90deg, var(--neon-1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            transform: perspective(500px) rotateX(60deg);
+            opacity: 0.2;
+            z-index: -4;
+            animation: gridMove 2s linear infinite;
+        }
+
+        @keyframes gridMove {
+            from { background-position: 0 0; }
+            to { background-position: 50px 50px; }
+        }
+
+        /* NEW: Floating Code Snippets */
+        .code-float {
+            position: fixed;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid var(--neon-4);
+            color: var(--neon-4);
+            font-family: monospace;
+            font-size: 12px;
+            border-radius: 5px;
+            pointer-events: none;
+            z-index: 9990;
+            animation: codeFloat 20s linear infinite;
+        }
+
+        @keyframes codeFloat {
+            from {
+                transform: translateX(-100px) translateY(100vh) rotateZ(0deg);
+            }
+            to {
+                transform: translateX(calc(100vw + 100px)) translateY(-100px) rotateZ(360deg);
+            }
+        }
+
+        /* NEW: Laser Scanner */
+        .laser-scanner {
+            position: fixed;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--neon-5), 
+                var(--neon-5), 
+                transparent);
+            animation: laserScan 3s linear infinite;
+            z-index: 9989;
+            box-shadow: 0 0 20px var(--neon-5);
+        }
+
+        @keyframes laserScan {
+            from { top: -3px; }
+            to { top: 100vh; }
+        }
+
+        /* NEW: Digital Clock */
+        .digital-clock {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            font-family: 'Courier New', monospace;
+            color: var(--neon-3);
+            text-shadow: 0 0 10px var(--neon-3);
+            z-index: 1001;
+            letter-spacing: 3px;
+        }
+
+        /* NEW: Achievement Timeline */
+        .achievements-section {
+            padding: 150px 50px;
+            position: relative;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(var(--neon-1), var(--neon-2), var(--neon-3));
+            animation: timelinePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes timelinePulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; box-shadow: 0 0 20px var(--neon-2); }
+        }
+
+        .achievement {
+            position: relative;
+            padding: 40px;
+            margin: 50px 0;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid var(--neon-4);
+            border-radius: 20px;
+            width: 45%;
+            animation: achievementFloat 6s ease-in-out infinite;
+        }
+
+        .achievement:nth-child(odd) {
+            left: 0;
+            animation-delay: 0s;
+        }
+
+        .achievement:nth-child(even) {
+            left: 55%;
+            animation-delay: 3s;
+        }
+
+        @keyframes achievementFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .achievement-year {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--neon-5);
+            text-shadow: 0 0 20px var(--neon-5);
+        }
+
+        .achievement:nth-child(odd) .achievement-year {
+            right: -80px;
+        }
+
+        .achievement:nth-child(even) .achievement-year {
+            left: -80px;
+        }
+
+        /* NEW: Typing Effect */
+        .typing-effect {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px 20px;
+            border: 2px solid var(--neon-3);
+            border-radius: 10px;
+            color: var(--neon-3);
+            font-family: monospace;
+            font-size: 16px;
+            z-index: 10000;
+            display: none;
+        }
+
+        /* NEW: Matrix Rain Enhanced */
+        .matrix-cascade {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9988;
+            display: none;
+        }
+
+        .matrix-column {
+            position: absolute;
+            top: -100%;
+            font-family: monospace;
+            font-size: 20px;
+            color: var(--neon-4);
+            text-shadow: 0 0 10px var(--neon-4);
+            animation: matrixFall 5s linear infinite;
+        }
+
+        @keyframes matrixFall {
+            to { top: 100%; }
+        }
+
+        /* NEW: Lightning Effect */
+        .lightning {
+            position: fixed;
+            top: 0;
+            width: 2px;
+            height: 100vh;
+            background: linear-gradient(transparent, var(--neon-1), transparent);
+            opacity: 0;
+            z-index: 99999;
+            pointer-events: none;
+        }
+
+        .lightning.strike {
+            animation: lightningStrike 0.2s ease-out;
+        }
+
+        @keyframes lightningStrike {
+            0% { opacity: 0; transform: scaleY(0); }
+            50% { opacity: 1; transform: scaleY(1); }
+            100% { opacity: 0; transform: scaleY(1); }
+        }
+
+        /* NEW: Particle Explosion */
+        .explosion-particle {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: var(--neon-2);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9987;
+        }
+
+        /* NEW: Work/Projects Section */
+        .work-section {
+            padding: 150px 50px;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 2px solid var(--neon-6);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent, var(--neon-6), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .project-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .project-card:hover {
+            transform: scale(1.05);
+            border-color: var(--neon-7);
+            box-shadow: 0 0 50px rgba(138, 43, 226, 0.5);
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .mega-title { font-size: 3rem; }
+            .cards-container { grid-template-columns: 1fr; }
+            .nav-menu { display: none; }
+            .chat-window { width: 95vw; right: 2.5vw; }
+            .achievement { width: 90%; left: 0 !important; }
+            .achievement-year { display: none; }
+            .timeline::before { left: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ULTRA Loader -->
+    <div class="ultra-loader" id="loader">
+        <div class="loader-dna">
+            <div class="dna-strand"></div>
+            <div class="dna-strand"></div>
+            <div class="dna-strand"></div>
+        </div>
+    </div>
+
+    <!-- 3D Canvases -->
+    <canvas id="ultra-canvas"></canvas>
+    <canvas id="physics-canvas"></canvas>
+
+    <!-- NEW: Background Effects -->
+    <div class="aurora-bg"></div>
+    <div class="cyber-grid"></div>
+
+    <!-- NEW Cursor System -->
+    <div class="new-cursor" id="newCursor"></div>
+    <div class="new-cursor-dot" id="cursorDot"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- Hide old cursor -->
+    <div class="mega-cursor old-mega-cursor" id="megaCursor" style="display: none;">
+        <div class="cursor-core"></div>
+        <div class="cursor-ring"></div>
+    </div>
+
+    <!-- Reality Effects Containers -->
+    <div class="reality-glitch" id="realityGlitch"></div>
+    <div class="particle-storm" id="particleStorm"></div>
+    <div class="wormhole" id="wormhole"></div>
+
+    <!-- NEW: Additional Effects -->
+    <div class="energy-field" id="energyField"></div>
+    <div class="plasma-orb"></div>
+    <div class="laser-scanner"></div>
+    <div class="digital-clock" id="digitalClock">00:00:00</div>
+
+    <!-- NEW: Holographic Display -->
+    <div class="hologram" id="hologram">
+        <div class="hologram-face" style="transform: rotateY(0deg) translateZ(150px);"></div>
+        <div class="hologram-face" style="transform: rotateY(90deg) translateZ(150px);"></div>
+        <div class="hologram-face" style="transform: rotateY(180deg) translateZ(150px);"></div>
+        <div class="hologram-face" style="transform: rotateY(270deg) translateZ(150px);"></div>
+    </div>
+
+    <!-- MEGA Navigation -->
+    <nav class="mega-nav">
+        <div class="nav-logo">ULTRA 3D</div>
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="#home" class="nav-link">HOME</a></li>
+            <li class="nav-item"><a href="#about" class="nav-link">ABOUT</a></li>
+            <li class="nav-item"><a href="#skills" class="nav-link">SKILLS</a></li>
+            <li class="nav-item"><a href="#work" class="nav-link">WORK</a></li>
+            <li class="nav-item"><a href="#contact" class="nav-link">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO MATRIX -->
+    <section class="hero-matrix" id="home">
+        <div class="hero-content">
+            <h1 class="mega-title">
+                <span class="glitch-text" data-text="WELCOME TO">
+                    <span style="--i: 0">W</span>
+                    <span style="--i: 1">E</span>
+                    <span style="--i: 2">L</span>
+                    <span style="--i: 3">C</span>
+                    <span style="--i: 4">O</span>
+                    <span style="--i: 5">M</span>
+                    <span style="--i: 6">E</span>
+                    <span style="--i: 7"> </span>
+                    <span style="--i: 8">T</span>
+                    <span style="--i: 9">O</span>
+                </span>
+                <br>
+                <span class="glitch-text" data-text="THE MATRIX">
+                    <span style="--i: 10">T</span>
+                    <span style="--i: 11">H</span>
+                    <span style="--i: 12">E</span>
+                    <span style="--i: 13"> </span>
+                    <span style="--i: 14">M</span>
+                    <span style="--i: 15">A</span>
+                    <span style="--i: 16">T</span>
+                    <span style="--i: 17">R</span>
+                    <span style="--i: 18">I</span>
+                    <span style="--i: 19">X</span>
+                </span>
+            </h1>
+            <p style="font-size: 1.5rem; margin-bottom: 40px; text-shadow: 0 0 20px var(--neon-2);">
+                FULL STACK DEVELOPER | 3D ARCHITECT | REALITY HACKER
+            </p>
+            <a href="#work" class="mega-btn">ENTER THE VOID</a>
+            <a href="#contact" class="mega-btn">CONTACT DIMENSION</a>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS TIMELINE -->
+    <section class="achievements-section" id="achievements">
+        <h2 style="text-align: center; font-size: 4rem; margin-bottom: 80px; text-shadow: 0 0 50px var(--neon-4);">
+            ACHIEVEMENT UNLOCKED
+        </h2>
+        <div class="timeline">
+            <div class="achievement">
+                <div class="achievement-year">2024</div>
+                <h3 style="color: var(--neon-4); font-size: 1.8rem; margin-bottom: 15px;">🏆 Tech Innovation Award</h3>
+                <p style="font-size: 1.1rem; line-height: 1.6;">
+                    Developed an AI-powered solution that increased productivity by 300%
+                </p>
+            </div>
+            <div class="achievement">
+                <div class="achievement-year">2023</div>
+                <h3 style="color: var(--neon-5); font-size: 1.8rem; margin-bottom: 15px;">🚀 Startup Success</h3>
+                <p style="font-size: 1.1rem; line-height: 1.6;">
+                    Co-founded a tech startup that reached 1M users in 6 months
+                </p>
+            </div>
+            <div class="achievement">
+                <div class="achievement-year">2022</div>
+                <h3 style="color: var(--neon-6); font-size: 1.8rem; margin-bottom: 15px;">💡 Open Source Hero</h3>
+                <p style="font-size: 1.1rem; line-height: 1.6;">
+                    Contributing to major open source projects with 10k+ stars
+                </p>
+            </div>
+            <div class="achievement">
+                <div class="achievement-year">2021</div>
+                <h3 style="color: var(--neon-7); font-size: 1.8rem; margin-bottom: 15px;">🎯 Hackathon Champion</h3>
+                <p style="font-size: 1.1rem; line-height: 1.6;">
+                    Won 5 international hackathons with innovative solutions
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORK/PROJECTS SECTION -->
+    <section class="work-section" id="work">
+        <h2 style="text-align: center; font-size: 4rem; margin-bottom: 80px; text-shadow: 0 0 50px var(--neon-6);">
+            PROJECT DIMENSIONS
+        </h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3 style="color: var(--neon-6); font-size: 1.8rem; margin-bottom: 15px;">🌐 Quantum Web Framework</h3>
+                <p style="font-size: 1.1rem; margin-bottom: 20px;">
+                    Next-gen web framework with quantum computing integration
+                </p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <span style="background: var(--neon-1); color: black; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">React</span>
+                    <span style="background: var(--neon-2); color: black; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">Quantum</span>
+                    <span style="background: var(--neon-3); color: black; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">WebGL</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <h3 style="color: var(--neon-7); font-size: 1.8rem; margin-bottom: 15px;">🤖 AI Assistant Matrix</h3>
+                <p style="font-size: 1.1rem; margin-bottom: 20px;">
+                    Advanced AI system with consciousness simulation
+                </p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <span style="background: var(--neon-4); color: black; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">Python</span>
+                    <span style="background: var(--neon-5); color: black; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">TensorFlow</span>
+                    <span style="background: var(--neon-6); color: black; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">Neural Networks</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <h3 style="color: var(--neon-1); font-size: 1.8rem; margin-bottom: 15px;">🎮 Reality Engine</h3>
+                <p style="font-size: 1.1rem; margin-bottom: 20px;">
+                    3D game engine with physics simulation and VR support
+                </p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <span style="background: var(--neon-7); color: black; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">Three.js</span>
+                    <span style="background: var(--neon-1); color: black; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">WebXR</span>
+                    <span style="background: var(--neon-2); color: black; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">Physics</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <h3 style="color: var(--neon-3); font-size: 1.8rem; margin-bottom: 15px;">⚡ Blockchain Universe</h3>
+                <p style="font-size: 1.1rem; margin-bottom: 20px;">
+                    Decentralized metaverse with smart contract integration
+                </p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <span style="background: var(--neon-3); color: black; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">Solidity</span>
+                    <span style="background: var(--neon-4); color: black; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">Web3</span>
+                    <span style="background: var(--neon-5); color: black; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">NFT</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Typing Effect Display -->
+    <div class="typing-effect" id="typingEffect"></div>
+
+    <!-- Matrix Cascade -->
+    <div class="matrix-cascade" id="matrixCascade"></div>
+
+    <!-- Lightning Effects -->
+    <div class="lightning" id="lightning1"></div>
+    <div class="lightning" id="lightning2" style="left: 50%;"></div>
+    <div class="lightning" id="lightning3" style="right: 0;"></div>
+
+    <!-- SKILLS MATRIX -->
+    <section class="ultra-section" id="skills">
+        <h2 style="text-align: center; font-size: 4rem; margin-bottom: 80px; text-shadow: 0 0 50px var(--neon-3);">
+            SKILL MATRIX
+        </h2>
+        <div class="cards-container">
+            <div class="ultra-card">
+                <div class="card-icon">🧬</div>
+                <h3 style="color: var(--neon-1); font-size: 2rem; margin-bottom: 20px;">FRONTEND DNA</h3>
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    React, Three.js, WebGL, GSAP, Vue, Angular, Svelte, WebXR, Canvas API, Web Audio API
+                </p>
+            </div>
+            <div class="ultra-card">
+                <div class="card-icon">⚡</div>
+                <h3 style="color: var(--neon-2); font-size: 2rem; margin-bottom: 20px;">BACKEND POWER</h3>
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    Node.js, Python, Rust, Go, GraphQL, WebSockets, gRPC, Microservices, Kubernetes, Redis
+                </p>
+            </div>
+            <div class="ultra-card">
+                <div class="card-icon">🌌</div>
+                <h3 style="color: var(--neon-3); font-size: 2rem; margin-bottom: 20px;">QUANTUM TECH</h3>
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    AI/ML, TensorFlow, Blockchain, Quantum Computing, AR/VR, IoT, Edge Computing
+                </p>
+            </div>
+            <div class="ultra-card">
+                <div class="card-icon">🔮</div>
+                <h3 style="color: var(--neon-4); font-size: 2rem; margin-bottom: 20px;">DATABASE REALMS</h3>
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    PostgreSQL, MongoDB, Redis, Cassandra, Neo4j, InfluxDB, Elasticsearch, DynamoDB
+                </p>
+            </div>
+            <div class="ultra-card">
+                <div class="card-icon">🚀</div>
+                <h3 style="color: var(--neon-5); font-size: 2rem; margin-bottom: 20px;">CLOUD DIMENSIONS</h3>
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    AWS, Google Cloud, Azure, Vercel, Netlify, Docker, Terraform, CI/CD, DevOps
+                </p>
+            </div>
+            <div class="ultra-card">
+                <div class="card-icon">💎</div>
+                <h3 style="color: var(--neon-1); font-size: 2rem; margin-bottom: 20px;">SPECIAL POWERS</h3>
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    Performance Optimization, Security, Scalability, Real-time Systems, 3D Graphics
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ULTRA Chatbot -->
+    <div class="ultra-chatbot" onclick="toggleChat()">
+        <span style="font-size: 40px;">🤖</span>
+    </div>
+    <div class="chat-window" id="chatWindow">
+        <div style="padding: 30px;">
+            <h3 style="color: var(--neon-1); font-size: 2rem; margin-bottom: 20px;">QUANTUM AI</h3>
+            <div id="chatMessages" style="height: 450px; overflow-y: auto; margin-bottom: 20px;"></div>
+            <input type="text" id="chatInput" placeholder="Enter the matrix..." style="width: 100%; padding: 15px; background: rgba(0,255,255,0.1); border: 2px solid var(--neon-1); color: white; border-radius: 10px; font-size: 16px;">
+        </div>
+    </div>
+
+    <!-- MEGA Music Player -->
+    <div class="mega-music">
+        <div class="music-orb" onclick="toggleMusic()">
+            <div class="orb-face">🎵</div>
+            <div class="orb-face">🎶</div>
+            <div class="orb-face">🎼</div>
+            <div class="orb-face">🎹</div>
+            <div class="orb-face">🎸</div>
+            <div class="orb-face">🥁</div>
+        </div>
+    </div>
+
+    <!-- Command Center -->
+    <div class="command-center" id="commandCenter">
+        <h2 style="color: var(--neon-3); font-size: 3rem; margin-bottom: 40px; text-align: center;">REALITY CONTROL CENTER</h2>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+            <button onclick="executeCommand('matrix')" class="mega-btn" style="width: 100%;">MATRIX RAIN</button>
+            <button onclick="executeCommand('blackhole')" class="mega-btn" style="width: 100%;">BLACK HOLE</button>
+            <button onclick="executeCommand('quantum')" class="mega-btn" style="width: 100%;">QUANTUM REALM</button>
+            <button onclick="executeCommand('neural')" class="mega-btn" style="width: 100%;">NEURAL NETWORK</button>
+            <button onclick="executeCommand('timewarp')" class="mega-btn" style="width: 100%;">TIME WARP</button>
+            <button onclick="executeCommand('dimension')" class="mega-btn" style="width: 100%;">5TH DIMENSION</button>
+            <button onclick="executeCommand('cosmic')" class="mega-btn" style="width: 100%;">COSMIC RAYS</button>
+            <button onclick="executeCommand('singularity')" class="mega-btn" style="width: 100%;">SINGULARITY</button>
+            <button onclick="executeCommand('infinity')" class="mega-btn" style="width: 100%;">INFINITY MODE</button>
+            <button onclick="executeCommand('glitch')" class="mega-btn" style="width: 100%;">GLITCH REALITY</button>
+            <button onclick="executeCommand('hologram')" class="mega-btn" style="width: 100%;">HOLOGRAM MODE</button>
+            <button onclick="executeCommand('plasma')" class="mega-btn" style="width: 100%;">PLASMA STORM</button>
+        </div>
+    </div>
+
+    <script>
+        // NEW CURSOR SYSTEM - COMPLETELY REWRITTEN
+        const newCursor = document.getElementById('newCursor');
+        const cursorDot = document.getElementById('cursorDot');
+        const cursorFollower = document.getElementById('cursorFollower');
+        
+        let mouseX = 0;
+        let mouseY = 0;
+        let cursorX = 0;
+        let cursorY = 0;
+        let followerX = 0;
+        let followerY = 0;
+        
+        // Update mouse position
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.pageX;
+            mouseY = e.pageY;
+            
+            // Direct cursor position (no lag)
+            if (cursorDot) {
+                cursorDot.style.left = mouseX + 'px';
+                cursorDot.style.top = mouseY + 'px';
+            }
+            
+            // Create cursor trail
+            if (Math.random() > 0.9) { // Reduce trail frequency
+                const trail = document.createElement('div');
+                trail.className = 'cursor-trail';
+                trail.style.left = (mouseX - 5) + 'px';
+                trail.style.top = (mouseY - 5) + 'px';
+                document.body.appendChild(trail);
+                
+                setTimeout(() => trail.remove(), 1000);
+            }
+            
+            // Update energy field
+            const energyField = document.getElementById('energyField');
+            if (energyField) {
+                energyField.style.setProperty('--x', (e.clientX / window.innerWidth * 100) + '%');
+                energyField.style.setProperty('--y', (e.clientY / window.innerHeight * 100) + '%');
+                energyField.style.opacity = '0.3';
+                setTimeout(() => energyField.style.opacity = '0', 300);
+            }
+        });
+        
+        // Smooth animation for cursor elements
+        function animateCursors() {
+            // Smooth follow for main cursor
+            cursorX += (mouseX - cursorX) * 0.2;
+            cursorY += (mouseY - cursorY) * 0.2;
+            
+            if (newCursor) {
+                newCursor.style.left = (cursorX - 10) + 'px';
+                newCursor.style.top = (cursorY - 10) + 'px';
+            }
+            
+            // Even smoother follow for follower
+            followerX += (mouseX - followerX) * 0.1;
+            followerY += (mouseY - followerY) * 0.1;
+            
+            if (cursorFollower) {
+                cursorFollower.style.left = (followerX - 20) + 'px';
+                cursorFollower.style.top = (followerY - 20) + 'px';
+            }
+            
+            requestAnimationFrame(animateCursors);
+        }
+        animateCursors();
+        
+        // Add hover effects
+        document.addEventListener('mouseover', (e) => {
+            if (e.target.matches('a, button, .ultra-card, .project-card, .nav-link, .mega-btn')) {
+                newCursor.style.transform = 'scale(1.5)';
+                cursorFollower.style.transform = 'scale(1.2)';
+                newCursor.style.borderColor = 'var(--neon-5)';
+            }
+        });
+        
+        document.addEventListener('mouseout', (e) => {
+            if (e.target.matches('a, button, .ultra-card, .project-card, .nav-link, .mega-btn')) {
+                newCursor.style.transform = 'scale(1)';
+                cursorFollower.style.transform = 'scale(1)';
+                newCursor.style.borderColor = 'var(--neon-1)';
+            }
+        });
+
+        // Hide cursor when it leaves the window
+        document.addEventListener('mouseleave', () => {
+            newCursor.style.display = 'none';
+            cursorDot.style.display = 'none';
+            cursorFollower.style.display = 'none';
+        });
+        
+        document.addEventListener('mouseenter', () => {
+            newCursor.style.display = 'block';
+            cursorDot.style.display = 'block';
+            cursorFollower.style.display = 'block';
+        });
+
+        // CHEAT CODES SYSTEM
+        let cheatBuffer = '';
+        const cheats = {
+            'matrix': () => activateMatrixRain(),
+            'power': () => activatePowerMode(),
+            'reality': () => activateRealityGlitch(),
+            'thunder': () => activateLightning(),
+            'boom': () => activateExplosion(),
+            'neon': () => activateNeonMode(),
+            'disco': () => activateDiscoMode(),
+            'quantum': () => activateQuantumStorm(),
+            'hack': () => activateHackerMode(),
+            'infinity': () => activateInfinityMode()
+        };
+
+        document.addEventListener('keypress', (e) => {
+            cheatBuffer += e.key.toLowerCase();
+            cheatBuffer = cheatBuffer.slice(-10); // Keep last 10 chars
+            
+            // Check for cheats
+            for (const [cheat, action] of Object.entries(cheats)) {
+                if (cheatBuffer.includes(cheat)) {
+                    action();
+                    showTypingEffect(`CHEAT ACTIVATED: ${cheat.toUpperCase()}`);
+                    cheatBuffer = '';
+                    break;
+                }
+            }
+        });
+
+        function showTypingEffect(text) {
+            const typingDiv = document.getElementById('typingEffect');
+            typingDiv.textContent = text;
+            typingDiv.style.display = 'block';
+            setTimeout(() => {
+                typingDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        // CHEAT CODE FUNCTIONS
+        function activateMatrixRain() {
+            const cascade = document.getElementById('matrixCascade');
+            cascade.style.display = 'block';
+            cascade.innerHTML = '';
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const column = document.createElement('div');
+                    column.className = 'matrix-column';
+                    column.style.left = Math.random() * window.innerWidth + 'px';
+                    column.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    column.style.animationDelay = Math.random() * 2 + 's';
+                    
+                    let text = '';
+                    for (let j = 0; j < 30; j++) {
+                        text += String.fromCharCode(33 + Math.floor(Math.random() * 94)) + '<br>';
+                    }
+                    column.innerHTML = text;
+                    cascade.appendChild(column);
+                }, i * 50);
+            }
+            
+            setTimeout(() => {
+                cascade.style.display = 'none';
+            }, 10000);
+        }
+
+        function activateLightning() {
+            const lightnings = [
+                document.getElementById('lightning1'),
+                document.getElementById('lightning2'),
+                document.getElementById('lightning3')
+            ];
+            
+            lightnings.forEach((lightning, index) => {
+                setTimeout(() => {
+                    lightning.classList.add('strike');
+                    lightning.style.left = Math.random() * window.innerWidth + 'px';
+                    
+                    setTimeout(() => {
+                        lightning.classList.remove('strike');
+                    }, 200);
+                }, index * 100);
+            });
+            
+            // Thunder sound effect (visual)
+            document.body.style.filter = 'brightness(2)';
+            setTimeout(() => {
+                document.body.style.filter = 'brightness(1)';
+            }, 100);
+        }
+
+        function activateExplosion() {
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'explosion-particle';
+                particle.style.left = centerX + 'px';
+                particle.style.top = centerY + 'px';
+                
+                const angle = (Math.PI * 2 * i) / 50;
+                const velocity = 5 + Math.random() * 10;
+                const color = ['var(--neon-1)', 'var(--neon-2)', 'var(--neon-3)', 'var(--neon-4)', 'var(--neon-5)'][Math.floor(Math.random() * 5)];
+                particle.style.background = color;
+                particle.style.boxShadow = `0 0 10px ${color}`;
+                
+                document.body.appendChild(particle);
+                
+                let x = centerX;
+                let y = centerY;
+                let opacity = 1;
+                
+                const animate = () => {
+                    x += Math.cos(angle) * velocity;
+                    y += Math.sin(angle) * velocity;
+                    opacity -= 0.02;
+                    
+                    particle.style.left = x + 'px';
+                    particle.style.top = y + 'px';
+                    particle.style.opacity = opacity;
+                    
+                    if (opacity > 0) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        particle.remove();
+                    }
+                };
+                animate();
+            }
+        }
+
+        function activatePowerMode() {
+            document.body.style.animation = 'powerMode 0.5s ease-in-out 5';
+            
+            // Create power mode animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes powerMode {
+                    0%, 100% { transform: scale(1) rotate(0deg); filter: hue-rotate(0deg); }
+                    25% { transform: scale(1.05) rotate(1deg); filter: hue-rotate(90deg); }
+                    50% { transform: scale(0.95) rotate(-1deg); filter: hue-rotate(180deg); }
+                    75% { transform: scale(1.05) rotate(1deg); filter: hue-rotate(270deg); }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            setTimeout(() => {
+                document.body.style.animation = '';
+                style.remove();
+            }, 2500);
+        }
+
+        function activateRealityGlitch() {
+            const glitchOverlay = document.getElementById('realityGlitch');
+            glitchOverlay.style.display = 'block';
+            glitchOverlay.style.background = 'repeating-linear-gradient(0deg, rgba(0,255,255,0.1), transparent 2px, transparent 4px)';
+            glitchOverlay.style.animation = 'glitch-1 0.3s infinite';
+            
+            setTimeout(() => {
+                glitchOverlay.style.display = 'none';
+            }, 5000);
+        }
+
+        function activateNeonMode() {
+            document.documentElement.style.filter = 'contrast(1.5) brightness(1.2) saturate(2)';
+            setTimeout(() => {
+                document.documentElement.style.filter = '';
+            }, 5000);
+        }
+
+        function activateDiscoMode() {
+            let hue = 0;
+            const disco = setInterval(() => {
+                hue += 10;
+                document.documentElement.style.filter = `hue-rotate(${hue}deg)`;
+            }, 50);
+            
+            setTimeout(() => {
+                clearInterval(disco);
+                document.documentElement.style.filter = '';
+            }, 5000);
+        }
+
+        function activateQuantumStorm() {
+            for (let i = 0; i < 200; i++) {
+                setTimeout(() => createQuantumParticle(), i * 10);
+            }
+        }
+
+        function activateHackerMode() {
+            const elements = document.querySelectorAll('p, h1, h2, h3, span');
+            elements.forEach((el, index) => {
+                setTimeout(() => {
+                    const originalText = el.textContent;
+                    let iterations = 0;
+                    
+                    const interval = setInterval(() => {
+                        el.textContent = originalText
+                            .split('')
+                            .map((char, i) => {
+                                if (i < iterations) return originalText[i];
+                                return String.fromCharCode(33 + Math.floor(Math.random() * 94));
+                            })
+                            .join('');
+                        
+                        iterations++;
+                        if (iterations > originalText.length) {
+                            clearInterval(interval);
+                        }
+                    }, 30);
+                }, index * 50);
+            });
+        }
+
+        function activateInfinityMode() {
+            document.body.style.transform = 'rotateY(180deg)';
+            setTimeout(() => {
+                document.body.style.transform = '';
+            }, 3000);
+        }
+
+        // Digital Clock
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('digitalClock').textContent = `${hours}:${minutes}:${seconds}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Cyber Rain Effect
+        function createCyberRain() {
+            const rain = document.createElement('div');
+            rain.className = 'cyber-rain';
+            rain.style.left = Math.random() * window.innerWidth + 'px';
+            rain.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            rain.textContent = String.fromCharCode(33 + Math.floor(Math.random() * 94));
+            document.body.appendChild(rain);
+            
+            setTimeout(() => rain.remove(), 5000);
+        }
+        setInterval(createCyberRain, 100);
+
+        // Quantum Particles
+        function createQuantumParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'quantum-particle';
+            particle.style.left = Math.random() * window.innerWidth + 'px';
+            particle.style.top = Math.random() * window.innerHeight + 'px';
+            
+            const colors = ['var(--neon-1)', 'var(--neon-2)', 'var(--neon-3)', 'var(--neon-4)', 'var(--neon-5)'];
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            document.body.appendChild(particle);
+            
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 3 + 1;
+            let x = parseFloat(particle.style.left);
+            let y = parseFloat(particle.style.top);
+            
+            const moveParticle = () => {
+                x += Math.cos(angle) * speed;
+                y += Math.sin(angle) * speed;
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                
+                if (x < -10 || x > window.innerWidth + 10 || y < -10 || y > window.innerHeight + 10) {
+                    particle.remove();
+                } else {
+                    requestAnimationFrame(moveParticle);
+                }
+            };
+            moveParticle();
+        }
+        setInterval(createQuantumParticle, 200);
+
+        // Floating Code Snippets
+        const codeSnippets = [
+            'const reality = new Matrix();',
+            'function hackTheSystem() {}',
+            'if (quantum) { return dimension; }',
+            'class Universe extends Reality {}',
+            'await consciousness.evolve();',
+            '// TODO: Break the simulation'
+        ];
+
+        function createCodeFloat() {
+            const code = document.createElement('div');
+            code.className = 'code-float';
+            code.textContent = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
+            code.style.left = '-100px';
+            code.style.top = Math.random() * window.innerHeight + 'px';
+            document.body.appendChild(code);
+            
+            setTimeout(() => code.remove(), 20000);
+        }
+        setInterval(createCodeFloat, 3000);
+
+        // Command Center Functions
+        function toggleChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function toggleMusic() {
+            // Music player logic here
+            console.log('Music toggled');
+        }
+
+        function executeCommand(command) {
+            switch(command) {
+                case 'hologram':
+                    const hologram = document.getElementById('hologram');
+                    hologram.style.display = hologram.style.display === 'block' ? 'none' : 'block';
+                    break;
+                case 'glitch':
+                    document.body.style.animation = 'glitch-1 0.5s 5';
+                    setTimeout(() => document.body.style.animation = '', 2500);
+                    break;
+                case 'matrix':
+                    for(let i = 0; i < 50; i++) {
+                        setTimeout(() => createCyberRain(), i * 20);
+                    }
+                    break;
+                case 'plasma':
+                    const plasmaOrbs = document.querySelectorAll('.plasma-orb');
+                    plasmaOrbs.forEach(orb => {
+                        orb.style.animation = 'none';
+                        setTimeout(() => orb.style.animation = 'plasmaFloat 5s ease-in-out infinite', 10);
+                    });
+                    break;
+                case 'quantum':
+                    for(let i = 0; i < 100; i++) {
+                        setTimeout(() => createQuantumParticle(), i * 10);
+                    }
+                    break;
+                // Add more command implementations here
+            }
+        }
+
+        // Keyboard shortcut for command center
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === ' ') {
+                e.preventDefault();
+                const commandCenter = document.getElementById('commandCenter');
+                commandCenter.classList.toggle('active');
+            }
+        });
+
+        // Remove loader after page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+            }, 2000);
+        });
+
+        // Three.js Scene (Ultra Canvas)
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('ultra-canvas'), alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        // Add some basic 3D elements
+        const geometry = new THREE.TorusKnotGeometry(10, 3, 100, 16);
+        const material = new THREE.MeshBasicMaterial({ color: 0x00ffff, wireframe: true });
+        const torusKnot = new THREE.Mesh(geometry, material);
+        scene.add(torusKnot);
+
+        // Add particle system
+        const particleCount = 1000;
+        const particles = new THREE.BufferGeometry();
+        const positions = new Float32Array(particleCount * 3);
+
+        for(let i = 0; i < particleCount * 3; i++) {
+            positions[i] = (Math.random() - 0.5) * 100;
+        }
+
+        particles.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const particleMaterial = new THREE.PointsMaterial({ 
+            color: 0xff00ff, 
+            size: 0.5,
+            transparent: true,
+            opacity: 0.8
+        });
+        const particleSystem = new THREE.Points(particles, particleMaterial);
+        scene.add(particleSystem);
+
+        camera.position.z = 50;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            torusKnot.rotation.x += 0.01;
+            torusKnot.rotation.y += 0.01;
+            particleSystem.rotation.y += 0.001;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Resize handler
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Chat functionality
+        const chatInput = document.getElementById('chatInput');
+        const chatMessages = document.getElementById('chatMessages');
+
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && chatInput.value.trim()) {
+                const message = document.createElement('div');
+                message.style.marginBottom = '10px';
+                message.style.padding = '10px';
+                message.style.background = 'rgba(0, 255, 255, 0.1)';
+                message.style.borderRadius = '5px';
+                message.textContent = 'You: ' + chatInput.value;
+                chatMessages.appendChild(message);
+                
+                // Simulate AI response
+                setTimeout(() => {
+                    const response = document.createElement('div');
+                    response.style.marginBottom = '10px';
+                    response.style.padding = '10px';
+                    response.style.background = 'rgba(255, 0, 255, 0.1)';
+                    response.style.borderRadius = '5px';
+                    response.textContent = 'AI: Welcome to the Matrix. How can I hack reality for you today?';
+                    chatMessages.appendChild(response);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1000);
+                
+                chatInput.value = '';
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        });
+    </script>
+</body>
 </html>
